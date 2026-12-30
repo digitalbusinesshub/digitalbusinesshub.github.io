@@ -3,208 +3,569 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore practical digital guides, workbooks and resources from Kerja Tangkas.">
-  <meta name="theme-color" content="#172d26">
-  <title>Kerja Tangkas — Digital Resources for Everyday Progress</title>
+  <meta name="description" content="Digital Business Hub — practical insights, guides and digital resources for online business, income opportunities and digital innovation.">
+  <meta name="theme-color" content="#061a3a">
+  <meta property="og:title" content="Digital Business Hub">
+  <meta property="og:description" content="Your hub for business, online income and digital innovation.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/digital-business-hub-logo.png">
+  <title>Digital Business Hub — Business, Online Income & Digital Innovation</title>
+  <link rel="icon" type="image/png" href="assets/digital-business-hub-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #172d26;
-      --ink-soft: #304a40;
-      --paper: #f7f6f0;
-      --white: #fffefa;
-      --muted: #68756e;
-      --line: #e5e6dc;
-      --lime: #d8ed9b;
-      --sage: #e8eddf;
-      --clay: #b9654d;
-      --shadow: 0 24px 70px rgba(23, 45, 38, .09);
+      --navy: #061a3a;
+      --navy-deep: #031027;
+      --navy-mid: #0b2b59;
+      --blue: #0878ff;
+      --cyan: #00d8ff;
+      --gold: #ffd21c;
+      --gold-soft: #ffe77a;
+      --white: #f4f8ff;
+      --muted: #b8c8df;
+      --line: rgba(106, 180, 255, .22);
+      --panel: rgba(10, 39, 78, .78);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .32);
       --radius: 22px;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--paper);
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(0, 216, 255, .10), transparent 34rem),
+        radial-gradient(ellipse at 90% 32%, rgba(255, 210, 28, .08), transparent 30rem),
+        var(--navy-deep);
+      font-family: "Inter", Arial, sans-serif;
       line-height: 1.65;
     }
     a { color: inherit; text-decoration: none; }
     button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
     .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+
     .announcement {
       padding: 9px 16px;
       text-align: center;
-      background: var(--ink);
-      color: #f6f6ec;
-      font-size: 11px;
-      letter-spacing: .11em;
+      color: var(--navy-deep);
+      background: linear-gradient(90deg, var(--cyan), #e7faff 48%, var(--gold));
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
       text-transform: uppercase;
     }
-    .announcement strong { color: var(--lime); font-weight: 700; }
+    .announcement strong { color: #05204a; }
+
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(247, 246, 240, .94);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(229, 230, 220, .85);
+      z-index: 30;
+      background: rgba(3, 16, 39, .88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
     }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 850; letter-spacing: -.055em; white-space: nowrap; }
-    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: var(--ink); background: var(--lime); border-radius: 10px 10px 10px 3px; font-size: 17px; font-weight: 900; }
-    .brand span:last-child { color: var(--ink-soft); }
-    .nav-links { display: flex; align-items: center; gap: 27px; color: #526158; font-size: 13px; font-weight: 650; }
-    .nav-links a:hover { color: var(--clay); }
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 54px;
+      object-fit: contain;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 12px rgba(0, 216, 255, .22));
+    }
+    .brand-name {
+      display: block;
+      color: var(--white);
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+    .brand-name span { color: var(--gold); }
+    .brand-tagline {
+      display: block;
+      margin-top: 4px;
+      color: #9ebfe4;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: #d3e2f7;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .nav-links a:hover, .footer-links a:hover { color: var(--cyan); }
     .nav-cta, .btn {
-      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
-      border: 1px solid var(--ink); border-radius: 999px; padding: 12px 20px;
-      background: var(--ink); color: white; font-size: 12px; font-weight: 750;
-      transition: transform .2s, background .2s, box-shadow .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 20px;
+      color: #071a35;
+      background: linear-gradient(110deg, var(--gold), #fff0a3);
+      font-size: 11px;
+      font-weight: 900;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+      box-shadow: 0 0 22px rgba(255, 210, 28, .14);
     }
-    .nav-cta:hover, .btn:hover { transform: translateY(-2px); background: var(--ink-soft); box-shadow: 0 10px 24px rgba(23,45,38,.13); }
-    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--white); border-radius: 50%; width: 42px; height: 42px; color: var(--ink); font-size: 19px; }
-    .hero { position: relative; overflow: hidden; padding: 94px 0 86px; }
-    .hero::before { content: ""; position: absolute; right: -190px; top: -230px; width: 650px; height: 650px; border-radius: 50%; border: 1px solid #dfe5d2; box-shadow: 0 0 0 55px rgba(223,229,210,.24), 0 0 0 110px rgba(223,229,210,.15); pointer-events: none; }
-    .hero-grid { position: relative; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 72px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--ink-soft); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--clay); }
-    h1 { max-width: 690px; margin: 22px 0 22px; font-size: clamp(43px, 6.3vw, 76px); line-height: .99; letter-spacing: -.075em; font-weight: 820; }
-    h1 em { color: var(--clay); font-style: normal; }
-    .hero-copy { max-width: 570px; color: var(--muted); font-size: 16px; line-height: 1.85; margin: 0 0 30px; }
-    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; }
-    .btn-light { background: transparent; color: var(--ink); border-color: #cbd2c5; }
-    .btn-light:hover { background: var(--sage); color: var(--ink); box-shadow: none; }
-    .hero-note { display: block; margin-top: 17px; color: #7a857e; font-size: 11px; }
-    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
-    .art-orbit { position: absolute; width: 350px; height: 350px; border: 1px solid #d9dfcf; border-radius: 50%; }
-    .art-orbit::before, .art-orbit::after { content: ""; position: absolute; border: 1px solid #e1e5da; border-radius: 50%; inset: 28px; }
-    .art-orbit::after { inset: 58px; }
-    .art-card { position: relative; width: min(320px, 84%); min-height: 350px; padding: 27px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; background: var(--ink); color: white; border-radius: 4px 23px 23px 4px; box-shadow: 22px 25px 0 rgba(185,101,77,.18), var(--shadow); transform: rotate(3deg); }
-    .art-card::after { content: "KT"; position: absolute; right: -20px; bottom: 25px; color: rgba(255,255,255,.06); font-size: 155px; line-height: 1; font-weight: 900; letter-spacing: -.12em; }
-    .art-card-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; color: var(--lime); font-size: 9px; letter-spacing: .16em; font-weight: 800; }
-    .art-card-title { position: relative; z-index: 1; font-size: 39px; line-height: 1.05; font-weight: 820; letter-spacing: -.065em; }
-    .art-card-bottom { position: relative; z-index: 1; border-top: 1px solid rgba(255,255,255,.25); padding-top: 14px; color: #dce5dc; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
-    .floating-note { position: absolute; right: 0; bottom: 32px; padding: 13px 17px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); color: var(--ink-soft); font-size: 11px; font-weight: 750; }
-    .floating-note span { color: var(--clay); margin-right: 6px; }
-    .trust-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f1f1e9; }
-    .trust-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 23px 0; }
-    .trust-item { display: flex; align-items: center; justify-content: center; gap: 11px; color: #59675e; font-size: 12px; font-weight: 700; text-align: center; }
-    .trust-icon { display: grid; place-items: center; width: 29px; height: 29px; flex: 0 0 29px; border-radius: 50%; background: #e0e8d1; color: var(--ink); font-size: 14px; }
-    section { scroll-margin-top: 95px; }
-    .section { padding: 94px 0; }
-    .section-head { max-width: 680px; margin: 0 auto 45px; text-align: center; }
+    .nav-cta:hover, .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 30px rgba(255, 210, 28, .22);
+    }
+    .btn-secondary {
+      color: var(--white);
+      border-color: rgba(0, 216, 255, .55);
+      background: rgba(5, 34, 72, .7);
+      box-shadow: none;
+    }
+    .btn-secondary:hover {
+      box-shadow: 0 0 24px rgba(0, 216, 255, .16);
+      background: rgba(8, 62, 112, .8);
+    }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--navy-mid);
+      font-size: 19px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 82px;
+      background:
+        radial-gradient(ellipse at 72% 46%, rgba(0, 117, 255, .23), transparent 30rem),
+        linear-gradient(135deg, rgba(4, 24, 55, .4), rgba(4, 24, 55, .02));
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    .hero::before {
+      width: 530px;
+      height: 530px;
+      right: -210px;
+      top: -270px;
+      border: 1px solid rgba(0, 216, 255, .24);
+      box-shadow: 0 0 0 28px rgba(0, 216, 255, .035), 0 0 0 62px rgba(0, 216, 255, .025);
+    }
+    .hero::after {
+      width: 440px;
+      height: 440px;
+      left: -300px;
+      bottom: -300px;
+      border: 1px solid rgba(255, 210, 28, .28);
+      box-shadow: 0 0 0 35px rgba(255, 210, 28, .035);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 62px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      box-shadow: 0 0 10px rgba(0, 216, 255, .5);
+    }
+    h1, h2, h3, .brand-name {
+      font-family: "Montserrat", "Inter", sans-serif;
+    }
+    h1 {
+      max-width: 730px;
+      margin: 22px 0 20px;
+      font-size: clamp(42px, 6.2vw, 72px);
+      line-height: 1.03;
+      letter-spacing: -.065em;
+      font-weight: 900;
+    }
+    h1 em {
+      color: var(--gold);
+      font-style: italic;
+      text-shadow: 0 0 24px rgba(255, 210, 28, .12);
+    }
+    .hero-copy {
+      max-width: 590px;
+      margin: 0 0 29px;
+      color: #c2d4ed;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .hero-note {
+      display: block;
+      margin-top: 17px;
+      color: #92acd0;
+      font-size: 11px;
+    }
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 400px;
+    }
+    .logo-halo {
+      position: absolute;
+      width: min(360px, 83%);
+      aspect-ratio: 1;
+      border: 1px solid rgba(0, 216, 255, .6);
+      border-radius: 50%;
+      box-shadow:
+        0 0 20px rgba(0, 216, 255, .16),
+        0 0 0 16px rgba(0, 216, 255, .045),
+        0 0 0 36px rgba(255, 210, 28, .035),
+        inset 0 0 36px rgba(0, 216, 255, .08);
+    }
+    .hero-logo {
+      position: relative;
+      z-index: 1;
+      width: min(310px, 72%);
+      border-radius: 50%;
+      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, .35));
+    }
+    .visual-chip {
+      position: absolute;
+      z-index: 2;
+      padding: 9px 13px;
+      border: 1px solid rgba(0, 216, 255, .35);
+      border-radius: 999px;
+      color: #eaf8ff;
+      background: rgba(5, 28, 62, .9);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .2);
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .chip-one { top: 42px; right: 0; }
+    .chip-two { bottom: 44px; left: 0; color: var(--gold); border-color: rgba(255, 210, 28, .4); }
+
+    .trust-strip {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 37, 77, .56);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding: 20px 0;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      color: #d3e4f9;
+      font-size: 10px;
+      font-weight: 750;
+      text-align: center;
+    }
+    .trust-icon {
+      display: grid;
+      place-items: center;
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
+      border: 1px solid rgba(0, 216, 255, .35);
+      border-radius: 9px;
+      color: var(--gold);
+      background: rgba(0, 120, 255, .13);
+      font-size: 14px;
+    }
+
+    section { scroll-margin-top: 100px; }
+    .section { padding: 88px 0; }
+    .section-head {
+      max-width: 720px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
     .section-head .eyebrow { justify-content: center; }
-    h2 { margin: 15px 0 14px; font-size: clamp(31px, 4vw, 47px); line-height: 1.08; letter-spacing: -.065em; }
-    .section-head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
-    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .category { min-height: 155px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--line); border-radius: 17px; background: var(--white); transition: transform .2s, border .2s; }
-    .category:hover { transform: translateY(-4px); border-color: #bdc9b6; }
-    .category-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 12px; background: var(--sage); font-size: 18px; }
-    .category strong { display: block; font-size: 14px; letter-spacing: -.02em; }
-    .category small { color: var(--muted); font-size: 10px; }
-    .feature-section { padding-top: 25px; }
-    .feature-card { display: grid; grid-template-columns: .9fr 1.1fr; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--white); box-shadow: var(--shadow); }
-    .feature-visual { min-height: 380px; padding: 44px; display: grid; place-items: center; background: #e8e6dc; }
-    .book { width: 220px; min-height: 290px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: #191d1c; color: white; box-shadow: 13px 14px 0 rgba(185,101,77,.35); transform: rotate(-4deg); }
-    .book small { color: #f0a08b; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
-    .book strong { font-size: 32px; line-height: 1; letter-spacing: -.06em; }
-    .book span { color: #dedbd2; font-size: 10px; }
-    .feature-info { align-self: center; padding: 48px; }
-    .pill { display: inline-flex; padding: 6px 10px; background: #f1e7df; color: #90503e; border-radius: 999px; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .feature-info h3 { margin: 17px 0 13px; font-size: 34px; line-height: 1.08; letter-spacing: -.06em; }
-    .feature-info p { max-width: 500px; color: var(--muted); font-size: 13px; line-height: 1.85; }
-    .feature-meta { display: flex; flex-wrap: wrap; gap: 16px; margin: 22px 0 27px; color: #57665d; font-size: 11px; font-weight: 700; }
-    .feature-meta span::before { content: "✓"; color: #64834c; margin-right: 6px; }
-    .coming { display: inline-flex; align-items: center; gap: 8px; padding: 12px 17px; border: 1px solid #d4d9cd; border-radius: 999px; color: var(--ink-soft); background: #f7f8f2; font-size: 11px; font-weight: 800; }
-    .coming-dot { width: 7px; height: 7px; border-radius: 50%; background: #c17a57; }
-    .future { padding-top: 30px; }
-    .future-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .future-card { min-height: 165px; padding: 23px; border: 1px dashed #cbd2c5; border-radius: 18px; background: rgba(255,254,250,.48); }
-    .future-card .num { color: #a0aa9c; font-size: 10px; letter-spacing: .14em; font-weight: 800; }
-    .future-card h3 { margin: 14px 0 4px; font-size: 16px; letter-spacing: -.03em; }
-    .future-card p { margin: 0; color: var(--muted); font-size: 11px; }
-    .about { background: var(--ink); color: white; }
-    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 76px; }
-    .about-stamp { width: 220px; height: 220px; margin: auto; display: grid; place-items: center; border: 1px solid rgba(216,237,155,.5); border-radius: 50%; color: var(--lime); text-align: center; transform: rotate(-9deg); }
-    .about-stamp strong { font-size: 38px; line-height: 1; letter-spacing: -.08em; }
-    .about-stamp small { display: block; margin-top: 10px; font-size: 9px; letter-spacing: .18em; }
-    .about .eyebrow { color: var(--lime); }
-    .about h2 { max-width: 600px; }
-    .about p { max-width: 610px; color: #c4d0c6; font-size: 13px; line-height: 1.9; }
-    .about-note { display: inline-block; margin-top: 12px; color: var(--lime); font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .faq-list { max-width: 780px; margin: 0 auto; border-top: 1px solid var(--line); }
-    details { border-bottom: 1px solid var(--line); padding: 21px 2px; }
-    summary { display: flex; justify-content: space-between; gap: 20px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 750; }
+    h2 {
+      margin: 15px 0 14px;
+      font-size: clamp(29px, 4vw, 45px);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      font-weight: 850;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+    .category {
+      min-height: 158px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: linear-gradient(145deg, rgba(12, 48, 96, .86), rgba(5, 25, 57, .9));
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .13);
+      transition: transform .2s, border-color .2s, box-shadow .2s;
+    }
+    .category:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 216, 255, .65);
+      box-shadow: 0 14px 35px rgba(0, 129, 255, .13);
+    }
+    .category-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0, 216, 255, .45);
+      border-radius: 12px;
+      color: var(--gold);
+      background: rgba(0, 120, 255, .16);
+      font-size: 20px;
+    }
+    .category strong { display: block; font-family: "Montserrat", sans-serif; font-size: 13px; letter-spacing: -.02em; }
+    .category small { color: #a9c0df; font-size: 10px; }
+
+    .catalog-section {
+      padding: 86px 0 92px;
+      background: linear-gradient(180deg, rgba(6, 31, 67, .45), rgba(4, 19, 43, .1));
+      border-top: 1px solid rgba(106, 180, 255, .12);
+      border-bottom: 1px solid rgba(106, 180, 255, .12);
+    }
+    .catalog-empty {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 42px 28px;
+      text-align: center;
+      border: 1px dashed rgba(0, 216, 255, .45);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(9, 43, 88, .68), rgba(4, 22, 49, .82));
+    }
+    .catalog-symbol {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 210, 28, .5);
+      border-radius: 18px;
+      color: var(--gold);
+      background: rgba(255, 210, 28, .08);
+      font-size: 27px;
+    }
+    .catalog-empty h3 { margin: 0 0 10px; font-size: 23px; letter-spacing: -.04em; }
+    .catalog-empty p { max-width: 560px; margin: 0 auto 20px; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .release-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255, 210, 28, .42);
+      border-radius: 999px;
+      color: var(--gold);
+      background: rgba(255, 210, 28, .07);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .05em;
+    }
+
+    .about { background: linear-gradient(135deg, #071f45, #04132e); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      align-items: center;
+      gap: 68px;
+    }
+    .about-logo-wrap {
+      width: min(260px, 100%);
+      margin: auto;
+      padding: 12px;
+      border: 1px solid rgba(0, 216, 255, .42);
+      border-radius: 50%;
+      box-shadow: 0 0 35px rgba(0, 216, 255, .13), 0 0 0 14px rgba(0, 216, 255, .035);
+    }
+    .about-logo { width: 100%; border-radius: 50%; }
+    .about .eyebrow { color: var(--gold); }
+    .about h2 { max-width: 650px; }
+    .about p { max-width: 650px; color: #bfd0e8; font-size: 13px; line-height: 1.95; }
+    .about-note {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--cyan);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+
+    .faq-list { max-width: 800px; margin: 0 auto; border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); padding: 20px 2px; }
+    summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      list-style: none;
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 750;
+    }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; color: var(--clay); font-size: 19px; line-height: 1; }
+    summary::after { content: "+"; color: var(--gold); font-size: 19px; line-height: 1; }
     details[open] summary::after { content: "−"; }
-    details p { max-width: 680px; margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
-    .closing { padding: 74px 0; background: #e9eddf; text-align: center; }
-    .closing h2 { max-width: 670px; margin: 15px auto; }
-    .closing p { max-width: 560px; margin: 0 auto 25px; color: var(--muted); font-size: 13px; }
-    footer { padding: 34px 0; color: #d9e1d7; background: #10221c; }
-    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    footer .brand { color: white; }
-    footer .brand span:last-child { color: var(--lime); }
-    footer p { margin: 7px 0 0; color: #9eada2; font-size: 10px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 19px; color: #c1cdc2; font-size: 10px; }
-    .footer-links a:hover { color: var(--lime); }
+    details p { max-width: 700px; margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.9; }
+
+    .closing {
+      padding: 72px 0;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(0, 216, 255, .18), transparent 55%),
+        linear-gradient(110deg, #082c60, #061a3a 55%, #332a0a);
+      border-top: 1px solid var(--line);
+    }
+    .closing h2 { max-width: 720px; margin: 15px auto; }
+    .closing p { max-width: 580px; margin: 0 auto 24px; color: #c1d3ec; font-size: 13px; }
+    footer {
+      padding: 34px 0;
+      color: #d8e6f8;
+      background: #020d20;
+      border-top: 1px solid rgba(0, 216, 255, .22);
+    }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    footer .brand-name span { color: var(--gold); }
+    footer p { margin: 7px 0 0; color: #8fa8c8; font-size: 10px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; color: #b8cbe3; font-size: 10px; font-weight: 700; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 13px; color: var(--cyan); font-size: 10px; font-weight: 750; }
+    .footer-note { margin-top: 23px; padding-top: 16px; border-top: 1px solid rgba(106, 180, 255, .14); color: #748eaf; font-size: 9px; }
+
     @media (max-width: 850px) {
-      .hero-grid { gap: 35px; }
-      .nav-links { gap: 15px; }
+      .hero-grid { gap: 30px; }
+      .nav-links { gap: 14px; }
       .categories { grid-template-columns: repeat(2, 1fr); }
-      .feature-info { padding: 35px; }
-      .about-grid { gap: 40px; }
+      .about-grid { gap: 38px; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 650px) {
       .wrap { width: min(100% - 32px, 520px); }
-      .nav { min-height: 67px; }
+      .nav { min-height: 70px; }
+      .brand-logo { width: 45px; height: 45px; flex-basis: 45px; }
+      .brand-name { font-size: 11px; }
+      .brand-tagline { font-size: 8px; }
       .menu-toggle { display: inline-grid; place-items: center; }
       .nav-cta { display: none; }
-      .nav-links { display: none; position: absolute; top: 66px; left: 16px; right: 16px; padding: 17px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--white); box-shadow: var(--shadow); }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 16px;
+        right: 16px;
+        padding: 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #061a3a;
+        box-shadow: var(--shadow);
+      }
       .nav-links.open { display: flex; }
-      .nav-links a { padding: 11px 8px; }
-      .hero { padding: 64px 0 55px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
-      h1 { font-size: clamp(43px, 12vw, 60px); }
-      .hero-copy { font-size: 14px; }
-      .hero-art { min-height: 335px; }
-      .art-orbit { width: 290px; height: 290px; }
-      .art-card { min-height: 285px; width: 245px; }
-      .art-card-title { font-size: 33px; }
-      .floating-note { right: 0; bottom: 7px; }
-      .trust-grid { grid-template-columns: 1fr; gap: 13px; padding: 19px 0; }
+      .nav-links a { padding: 12px 8px; }
+      .hero { padding: 60px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      h1 { font-size: clamp(40px, 11vw, 57px); }
+      .hero-copy { font-size: 13px; }
+      .hero-visual { min-height: 310px; }
+      .logo-halo { width: 260px; }
+      .hero-logo { width: 220px; }
+      .chip-one { top: 18px; right: 2px; }
+      .chip-two { bottom: 18px; left: 2px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 12px; padding: 17px 0; }
       .trust-item { justify-content: flex-start; text-align: left; }
-      .section { padding: 70px 0; }
+      .section, .catalog-section { padding: 66px 0; }
       .categories { gap: 10px; }
-      .category { min-height: 140px; padding: 16px; }
-      .feature-card { grid-template-columns: 1fr; }
-      .feature-visual { min-height: 320px; }
-      .feature-info { padding: 28px 23px 32px; }
-      .feature-info h3 { font-size: 29px; }
-      .future-grid { grid-template-columns: 1fr; }
-      .future-card { min-height: 125px; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .about-stamp { width: 170px; height: 170px; }
-      .about-stamp strong { font-size: 31px; }
+      .category { min-height: 142px; padding: 16px; }
+      .catalog-empty { padding: 32px 19px; }
+      .catalog-empty h3 { font-size: 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-logo-wrap { width: 190px; }
       .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="announcement"><strong>KERJA TANGKAS</strong> &nbsp;·&nbsp; Practical digital resources for everyday progress</div>
+  <div class="announcement"><strong>Digital Business Hub</strong> &nbsp;·&nbsp; Business Insights, Income Opportunities & Digital Innovation</div>
 
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="Kerja Tangkas home"><span class="brand-mark">K</span><span>KERJA <span>TANGKAS.</span></span></a>
+      <a class="brand" href="#home" aria-label="Digital Business Hub home">
+        <img class="brand-logo" src="assets/digital-business-hub-logo.png" alt="Digital Business Hub logo">
+        <span>
+          <span class="brand-name">Digital Business <span>Hub</span></span>
+          <span class="brand-tagline">Business · Income · Innovation</span>
+        </span>
+      </a>
+
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#collections">Collections</a>
-        <a href="#featured">Featured</a>
+        <a href="#categories">Explore</a>
+        <a href="#ebooks">Ebooks</a>
         <a href="#about">About</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="nav-cta" href="#collections">Explore the store ↗</a>
+
+      <a class="nav-cta" href="#ebooks">Explore ebooks <span>↗</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
   </header>
@@ -213,101 +574,81 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow">A STORE OF USEFUL IDEAS</span>
-          <h1>Practical resources.<br><em>Everyday progress.</em></h1>
-          <p class="hero-copy">Explore thoughtfully created digital guides, workbooks and tools for work, personal growth, business and everyday life. Find useful ideas you can put into practice.</p>
+          <span class="eyebrow">YOUR HUB FOR WHAT'S NEXT</span>
+          <h1>Business. Online Income.<br><em>Digital Innovation.</em></h1>
+          <p class="hero-copy">Explore practical digital guides, business insights and learning resources designed to help you understand online opportunities, build useful skills and navigate the digital world with confidence.</p>
           <div class="hero-actions">
-            <a class="btn" href="#collections">Explore collections <span>↗</span></a>
-            <a class="btn btn-light" href="#featured">See what's featured</a>
+            <a class="btn" href="#categories">Explore our topics <span>↗</span></a>
+            <a class="btn btn-secondary" href="#about">Discover our hub</a>
           </div>
-          <span class="hero-note">Digital resources from Kerja Tangkas · International edition</span>
+          <span class="hero-note">Practical knowledge for a changing digital world.</span>
         </div>
-        <div class="hero-art" aria-label="Kerja Tangkas digital resources artwork">
-          <div class="art-orbit"></div>
-          <div class="art-card">
-            <div class="art-card-top"><span>KERJA TANGKAS</span><span>COLLECTION 01</span></div>
-            <div class="art-card-title">Ideas to<br>make life<br>work better.</div>
-            <div class="art-card-bottom">Read · Learn · Put into practice</div>
-          </div>
-          <div class="floating-note"><span>✳</span> Made for real life</div>
+
+        <div class="hero-visual" aria-label="Digital Business Hub logo">
+          <div class="logo-halo"></div>
+          <img class="hero-logo" src="assets/digital-business-hub-logo.png" alt="Digital Business Hub">
+          <span class="visual-chip chip-one">Ideas · Skills · Opportunities</span>
+          <span class="visual-chip chip-two">Learn. Build. Grow.</span>
         </div>
       </div>
     </section>
 
     <div class="trust-strip">
       <div class="wrap trust-grid">
-        <div class="trust-item"><span class="trust-icon">↗</span> Practical, easy-to-use resources</div>
-        <div class="trust-item"><span class="trust-icon">▤</span> Digital formats for modern life</div>
-        <div class="trust-item"><span class="trust-icon">✳</span> Useful ideas, clearly explained</div>
+        <div class="trust-item"><span class="trust-icon">↗</span> Online income insights</div>
+        <div class="trust-item"><span class="trust-icon">▣</span> Practical business guides</div>
+        <div class="trust-item"><span class="trust-icon">✳</span> Digital products & tools</div>
+        <div class="trust-item"><span class="trust-icon">⌘</span> AI & technology trends</div>
       </div>
     </div>
 
-    <section class="section" id="collections">
+    <section class="section" id="categories">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">BROWSE THE STORE</span>
-          <h2>Find a resource for what matters to you.</h2>
-          <p>Explore different areas of everyday life. New product pages can be added to each collection as the store grows.</p>
+          <span class="eyebrow">EXPLORE OUR FOCUS AREAS</span>
+          <h2>Ideas and insights for your digital journey.</h2>
+          <p>Discover the topics we are building resources around. New guides and ebooks will be introduced as each collection grows.</p>
         </div>
+
         <div class="categories">
-          <a class="category" href="#featured"><span class="category-icon">▣</span><span><strong>Work & Career</strong><small>Navigate work with more clarity</small></span></a>
-          <a class="category" href="#coming-soon"><span class="category-icon">✳</span><span><strong>Personal Growth</strong><small>Build skills and better habits</small></span></a>
-          <a class="category" href="#coming-soon"><span class="category-icon">⌘</span><span><strong>Business & Productivity</strong><small>Organize ideas and get things done</small></span></a>
-          <a class="category" href="#coming-soon"><span class="category-icon">◇</span><span><strong>Everyday Life</strong><small>Make daily decisions more manageable</small></span></a>
+          <a class="category" href="#ebooks"><span class="category-icon">↗</span><span><strong>Online Income</strong><small>Explore digital income models and opportunities</small></span></a>
+          <a class="category" href="#ebooks"><span class="category-icon">▣</span><span><strong>Online Business</strong><small>Learn about building and managing online ventures</small></span></a>
+          <a class="category" href="#ebooks"><span class="category-icon">◇</span><span><strong>Digital Products</strong><small>Ideas for creating and selling digital resources</small></span></a>
+          <a class="category" href="#ebooks"><span class="category-icon">⌘</span><span><strong>AI & Technology</strong><small>Understand tools shaping the digital world</small></span></a>
+          <a class="category" href="#ebooks"><span class="category-icon">◎</span><span><strong>Marketing & Sales</strong><small>Explore practical marketing and sales concepts</small></span></a>
+          <a class="category" href="#ebooks"><span class="category-icon">▤</span><span><strong>Business Management</strong><small>Planning, productivity and business operations</small></span></a>
         </div>
       </div>
     </section>
 
-    <section class="section feature-section" id="featured">
+    <section class="catalog-section" id="ebooks">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">THE FIRST INTERNATIONAL RELEASE</span>
-          <h2>Start with a better understanding of workplace dynamics.</h2>
-          <p>Our first international product is being prepared. This featured space will lead customers to its dedicated sales page once it is ready.</p>
+          <span class="eyebrow">THE DIGITAL EBOOK STORE</span>
+          <h2>Useful resources are on the way.</h2>
+          <p>Our catalog is being prepared. Each release will include its own description, product details and secure checkout information.</p>
         </div>
-        <article class="feature-card">
-          <div class="feature-visual">
-            <div class="book">
-              <small>KERJA TANGKAS · DIGITAL GUIDE</small>
-              <strong>Office<br>Politics<br>Decoded</strong>
-              <span>A practical guide to navigating workplace dynamics.</span>
-            </div>
-          </div>
-          <div class="feature-info">
-            <span class="pill">Work & Career · Digital Guide</span>
-            <h3>Office Politics, Decoded</h3>
-            <p>A practical digital guide about understanding workplace dynamics, recognizing different personality styles and responding to challenging professional situations with greater awareness.</p>
-            <div class="feature-meta"><span>English edition in preparation</span><span>Digital format</span></div>
-            <span class="coming"><i class="coming-dot"></i> International release coming soon</span>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <section class="section future" id="coming-soon">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">GROWING COLLECTIONS</span>
-          <h2>More useful resources, in time.</h2>
-          <p>Kerja Tangkas is being built as a multi-product digital store. These collection spaces are ready for future releases.</p>
-        </div>
-        <div class="future-grid">
-          <article class="future-card"><span class="num">COLLECTION 02</span><h3>Personal Growth</h3><p>Guides and workbooks for learning and self-development.</p></article>
-          <article class="future-card"><span class="num">COLLECTION 03</span><h3>Business & Productivity</h3><p>Practical resources for planning, focus and organization.</p></article>
-          <article class="future-card"><span class="num">COLLECTION 04</span><h3>Everyday Life</h3><p>Digital tools and ideas for everyday decisions and routines.</p></article>
+        <div class="catalog-empty">
+          <div class="catalog-symbol">✦</div>
+          <h3>Our first collection is in preparation.</h3>
+          <p>We are preparing practical English-language ebooks about online business, income opportunities, digital products, technology and more. Visit again as new titles are released.</p>
+          <span class="release-date">✦ &nbsp; First releases planned from January 1, 2027</span>
         </div>
       </div>
     </section>
 
     <section class="section about" id="about">
       <div class="wrap about-grid">
-        <div class="about-stamp"><div><strong>KT.</strong><small>KERJA TANGKAS<br>DIGITAL STORE</small></div></div>
+        <div class="about-logo-wrap">
+          <img class="about-logo" src="assets/digital-business-hub-logo.png" alt="Digital Business Hub brand logo">
+        </div>
         <div>
-          <span class="eyebrow">A LITTLE ABOUT US</span>
-          <h2>Useful ideas should be easy to understand and put into action.</h2>
-          <p>Kerja Tangkas is a digital brand creating practical resources for different parts of everyday life. From work and career topics to personal growth and productivity, our aim is to make useful knowledge more approachable.</p>
-          <p>We believe progress does not always come from complicated solutions. Sometimes, it starts with one clear idea and a practical next step.</p>
-          <span class="about-note">Practical resources. Thoughtfully made.</span>
+          <span class="eyebrow">ABOUT DIGITAL BUSINESS HUB</span>
+          <h2>Your hub for business, online income and digital innovation.</h2>
+          <p>Digital Business Hub is a digital learning brand focused on business insights, online income opportunities and digital innovation. We aim to make useful ideas easier to explore through practical guides and thoughtfully prepared digital resources.</p>
+          <p>Our focus areas include online business, digital products, AI and technology, marketing, sales and business management. We believe learning should lead to clearer thinking and practical next steps.</p>
+          <span class="about-note">Business Insights · Income Opportunities · Digital Innovation</span>
         </div>
       </div>
     </section>
@@ -315,48 +656,85 @@
     <section class="section" id="faq">
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">NEED TO KNOW</span>
+          <span class="eyebrow">GOOD TO KNOW</span>
           <h2>Frequently asked questions.</h2>
-          <p>A few details about shopping at the Kerja Tangkas digital store.</p>
+          <p>Helpful information about Digital Business Hub and our upcoming digital resources.</p>
         </div>
+
         <div class="faq-list">
-          <details><summary>What kind of products will I find here?</summary><p>Kerja Tangkas is being developed as a multi-product store for digital guides, workbooks, templates and other practical digital resources across several categories.</p></details>
-          <details><summary>Are the products physical or digital?</summary><p>The store is intended for digital products. Product pages will explain the format and what is included before purchase.</p></details>
-          <details><summary>How will I receive a digital product?</summary><p>Digital delivery details will be shown on each product page and during checkout once the store's ordering system is ready.</p></details>
-          <details><summary>Which payment methods will be available?</summary><p>International checkout options are being prepared. Available payment methods will be displayed clearly when checkout is launched.</p></details>
-          <details><summary>Can I access a product page before purchasing?</summary><p>Yes. Each product will have its own information page so you can review its contents and details before making a purchase.</p></details>
+          <details>
+            <summary>What kind of resources will be available?</summary>
+            <p>We are preparing English-language ebooks and digital guides covering online income, online business, digital products, AI and technology, marketing, sales and business management.</p>
+          </details>
+          <details>
+            <summary>Are the products physical or digital?</summary>
+            <p>The planned catalog focuses on digital products, including downloadable ebooks and practical guides. The format and contents will be described on each product page.</p>
+          </details>
+          <details>
+            <summary>When will the first ebooks be released?</summary>
+            <p>Our first releases are planned to begin on January 1, 2027. Product availability will be shown in the store as titles are ready.</p>
+          </details>
+          <details>
+            <summary>How will I receive an ebook after purchase?</summary>
+            <p>Delivery instructions will be provided on the checkout and order confirmation pages when the store opens. Product-specific delivery details will be shown before purchase.</p>
+          </details>
+          <details>
+            <summary>Which currency and payment methods will be available?</summary>
+            <p>International product prices are planned to be displayed in US dollars (USD). Available payment methods will be shown at checkout once the payment service is ready.</p>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="closing">
       <div class="wrap">
-        <span class="eyebrow">WELCOME TO KERJA TANGKAS</span>
-        <h2>A useful next step can start with one good resource.</h2>
-        <p>Explore our growing collections and find practical ideas for your next step.</p>
-        <a class="btn" href="#collections">Explore the collections ↗</a>
+        <span class="eyebrow">WELCOME TO DIGITAL BUSINESS HUB</span>
+        <h2>Explore ideas. Build knowledge. Discover new opportunities.</h2>
+        <p>Our first digital resources are in preparation. Check back as the collection grows.</p>
+        <a class="btn" href="#ebooks">View upcoming ebooks ↗</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap footer-row">
-      <div>
-        <a class="brand" href="#home"><span class="brand-mark">K</span><span>KERJA <span>TANGKAS.</span></span></a>
-        <p>Practical digital resources for everyday progress.</p>
+    <div class="wrap">
+      <div class="footer-row">
+        <div>
+          <a class="brand" href="#home" aria-label="Digital Business Hub home">
+            <img class="brand-logo" src="assets/digital-business-hub-logo.png" alt="">
+            <span>
+              <span class="brand-name">Digital Business <span>Hub</span></span>
+              <span class="brand-tagline">Business · Income · Innovation</span>
+            </span>
+          </a>
+          <p>Business Insights, Income Opportunities & Digital Innovation.</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/digitalbusiness_hub.en/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.threads.net/@digitalbusiness_hub.en" target="_blank" rel="noopener noreferrer">Threads ↗</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="#categories">Explore</a>
+          <a href="#ebooks">Ebooks</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#home">Back to top ↑</a>
+        </div>
       </div>
-      <div class="footer-links"><a href="#collections">Collections</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#home">Back to top ↑</a></div>
+      <div class="footer-note">© <span id="year">2026</span> Digital Business Hub. All rights reserved. Product catalog and checkout are being prepared.</div>
     </div>
   </footer>
 
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       menuToggle.textContent = isOpen ? '×' : '☰';
     });
+
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
@@ -364,6 +742,8 @@
         menuToggle.textContent = '☰';
       });
     });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
