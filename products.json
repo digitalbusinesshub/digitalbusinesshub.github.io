@@ -22,5 +22,29 @@
     "status": "PUBLISHED",
     "publishedAt": "2026-12-31T16:52:37.641Z",
     "dailyCode": "2027-001"
+  },
+  {
+    "id": "en-2027-002",
+    "title": "A Beginner&#x27;s Guide to Building Passive Income",
+    "shortDescription": "Are you an employee, freelancer, or creator tired of trading hours for dollars yet skeptical of misleading get-rich-quick claims? This practical guide cuts through the noise to show you what building realistic...",
+    "description": "Are you an employee, freelancer, or creator tired of trading hours for dollars yet skeptical of misleading get-rich-quick claims? This practical guide cuts through the noise to show you what building realistic recurring income streams actually takes in terms of upfront work, capital, and ongoing maintenance. You will learn how to navigate digital assets, royalties, and affiliate opportunities while understanding the true risks and operational costs involved.\n\nInside this book, you will explore the vital differences between fully passive and semi-passive income models through clear frameworks and honest business strategies. Discover how to evaluate potential digital business opportunities and run realistic cash flow simulations using sound operational assumptions rather than empty projections. Every chapter is designed to give beginners the foundational clarity needed to start building sustainable online revenue without falling for common industry traps.\n\nTake control of your financial future by adopting a structured, professional approach to digital monetization and online business expansion. Whether you want to supplement your current salary or diversify your freelance income, this guide provides the essential roadmap to build, manage, and scale your assets responsibly. Grab your copy today and start building a resilient digital income stream based on facts, preparation, and sustainable effort.",
+    "category": "Digital Ebook",
+    "features": [
+      "Understanding the Reality of Passive and Semi-Passive Income",
+      "Debunking Quick-Rich Myths and Setting Realistic Expectations",
+      "Comparing Upfront Costs, Maintenance, and Risk Profiles",
+      "Evaluating Digital Assets Versus Traditional Business Models",
+      "Exploring Royalty Streams and Content Monetization",
+      "Leveraging Affiliate Marketing Through Digital Channels",
+      "Building Your First Online Business and Monetization Strategy",
+      "Analyzing Cash Flow Simulations and Financial Assumptions",
+      "Maintaining Your Digital Enterprise for Long-Term Growth"
+    ],
+    "cover": "assets/covers/en-2027-002.png",
+    "currency": "USD",
+    "language": "EN",
+    "dailyCode": "2027-002",
+    "status": "PUBLISHED",
+    "publishedAt": "2027-01-01T20:37:08.336Z"
   }
 ]
